@@ -1,0 +1,11 @@
+{
+ "python": "3.12.13",
+ "numpy": "2.2.6",
+ "scipy": "1.15.3",
+ "dont_write_bytecode": true,
+ "pycache_prefix_set": true,
+ "pycache_prefix_dir_exists_after_run": false,
+ "producer_loaded_from_source": true,
+ "seconds": 461.7,
+ "rows": 390
+}

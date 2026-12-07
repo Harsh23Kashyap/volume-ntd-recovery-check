@@ -1,0 +1,5 @@
+# Structural numbers shown in static HTML that are not results
+# citation year of the paper
+2023
+# license version in "CC BY 4.0"
+4.0

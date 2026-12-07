@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Largest-volume factors and sparse columns: a check of volume-regularized Tucker decomposition</title>
+  <meta name="description" content="An independent reimplementation of the noiseless identifiability test in Sun and Huang's volume-regularized nonnegative Tucker decomposition, with a trial bench and exportable trial records.">
+  <script type="module" crossorigin src="/volume-ntd-recovery-check/assets/main-1vIT8x3L.js"></script>
+  <link rel="stylesheet" crossorigin href="/volume-ntd-recovery-check/assets/main-D-G7d3M6.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Sun and Huang, ICASSP <span class="fig">2023</span></p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">Does the largest-volume nonnegative factor give back the true one once its columns hold enough zeros?</h1>
+          <h2 class="sub">The paper: noiseless tensors, Fig. 3</h2>
+          <p>Sun and Huang prove that a nonnegative Tucker decomposition is identifiable when each factor is chosen to have the largest volume, provided its columns are sparse enough. Their Fig. 3 reports a success rate of 1.0 at densities 0.80 and 0.85 in noiseless tests.</p>
+          <h2 class="sub">Our reimplementation: exactly 20 zeros per column, one start</h2>
+          <p id="lead-primary" class="claim"></p>
+          <h2 class="sub">Control on the same trials: 10 random restarts</h2>
+          <p id="lead-control" class="claim"></p>
+          <p class="action"><a class="button primary" href="#bench">Open the trial bench</a></p>
+        </div>
+        <figure class="lead-figure" aria-labelledby="lead-caption">
+          <figcaption id="lead-caption"></figcaption>
+          <div id="lead-rule"></div>
+          <p class="note">Hollow ring: true factor. Solid mark: the factor our initialization returned. A returned mark to the right of the ring means the criterion scored the wrong factor higher.</p>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: what it set out to do and how</h2>
+          <p>A Tucker decomposition writes a three-way array as a small core array multiplied by one factor matrix along each mode. With nonnegative factors it is not unique in general, which makes the factors hard to interpret. The paper adds a volume criterion: among all factors that explain the data, take the one whose columns span the largest volume. It proves that this choice is the true factor when every column has enough zeros, and gives a rule of thumb for how many.</p>
+          <p>The method in plain terms: for each mode, find the factor of largest volume, one column at a time, by solving a linear program per column. That gives the initialization of the paper's Algorithm 1. Fig. 3 tests this initialization on noiseless data while the share of nonzero entries, the density, rises, and counts a trial a success when every factor error is below the paper's threshold.</p>
+        </section>
+        <section class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: what we reproduced and how close we came</h2>
+          <p>No code or outputs are released, so we reimplemented the initialization from the paper's description. On a development slice before the protocol was sealed, the densities fell in the paper's order, but recovery stopped at a lower density than Fig. 3 shows, outside the tolerance we wrote down before that run.</p>
+          <p>The extension asks why. We sealed a protocol, ran it once and checked the result twice: by a validator written separately that reads only the raw outputs, and by a clean rerun.</p>
+          <p id="ours-checks" class="claim"></p>
+          <p id="ours-rerun" class="claim"></p>
+        </section>
+      </div>
+
+      <section class="study" aria-labelledby="study-h">
+        <h2 id="study-h">Our study, per-column zeros, one start: success by density</h2>
+        <div class="chart-wrap">
+          <div class="scroll-region" role="region" aria-label="Success by density chart" tabindex="0">
+            <div id="chart"></div>
+          </div>
+          <div class="chart-notes">
+            <p id="c-primary" class="claim"></p>
+            <p id="c-sides" class="claim"></p>
+            <p id="c-high" class="claim"></p>
+          </div>
+        </div>
+        <div class="scroll-region" role="region" aria-label="Success by density table" tabindex="0">
+        <table id="chart-table" class="data-table">
+          <caption>Success by density, our per-column zero runs against the paper's Fig. 3 readings where the paper states them</caption>
+          <thead><tr><th scope="col">Density</th><th scope="col">Ours, one start</th><th scope="col">Paper, Fig. 3</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        </div>
+
+        <div class="stack-grid notes">
+          <div>
+            <h3>The zero-count rule held, per-column zeros</h3>
+            <p id="c-count" class="claim"></p>
+          </div>
+          <div>
+            <h3>Failed single-start trials, densities 0.80 to 0.95</h3>
+            <p id="c-cert" class="claim"></p>
+          </div>
+          <div>
+            <h3>Restart control, densities 0.80 and 0.85</h3>
+            <p id="c-restart" class="claim"></p>
+          </div>
+          <div>
+            <h3>Second zero pattern: each entry zeroed independently</h3>
+            <p id="c-bern" class="claim"></p>
+          </div>
+        </div>
+        <h3>The paper's Fig. 3 against ours: a difference in setup</h3>
+        <p id="c-paper" class="claim"></p>
+        <p>Candidate causes we could not separate: how the zeros are placed (the paper says a portion of randomly selected elements), an unstated detail of the factor distribution, the error rule behind the threshold, or a volume step that differs from the one in the paper's reference [21], which we did not read.</p>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Trial bench: one sealed trial, per-column zeros</h2>
+        <p class="intro">Pick a density and a trial. The sheet shows the log-volume of the true factor and of the returned factor in each mode, from the sealed run. At densities 0.80 and 0.85 you can set the single start beside the 10-restart run of the same trial.</p>
+        <div class="controls">
+          <fieldset class="densities">
+            <legend>Density</legend>
+            <div id="density-buttons" class="button-row"></div>
+          </fieldset>
+          <div class="field">
+            <label for="trial-select">Trial</label>
+            <select id="trial-select"></select>
+          </div>
+          <div class="field">
+            <label for="compare">Compare</label>
+            <select id="compare">
+              <option value="none">Single start only</option>
+              <option value="restarts">Single start against 10 restarts</option>
+            </select>
+          </div>
+        </div>
+        <div class="playback">
+          <button id="play" type="button">Step through densities</button>
+          <button id="pause" type="button" disabled>Pause</button>
+          <p id="playstate" aria-live="polite">paused</p>
+          <p id="reduced-note" class="note" hidden>Step-through is off because your system asks for reduced motion. Pick densities by hand.</p>
+        </div>
+        <div class="sheet" aria-live="polite">
+          <h3 id="sheet-title"></h3>
+          <p id="sheet-verdict" class="verdict"></p>
+          <div id="sheet-rule"></div>
+          <dl id="sheet-facts" class="pair-list"></dl>
+          <div id="sheet-compare"></div>
+        </div>
+        <p class="action"><button id="export" type="button" class="primary">Export this trial record</button></p>
+        <p class="note">The export is a JSON file with the package version, the data file's sha256 and the claim ids it rests on. <code>website/tools/check_export.py</code> in the repository checks it against the data file.</p>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>Application: what the trial bench does</summary>
+          <p>It reads the sealed run's trial rows for the per-column zero pattern, one start and 10 restarts, and shows one trial at a time. It does not run the decomposition in the browser; every value comes from the saved rows, which the separately written validator and the clean rerun both checked.</p>
+        </details>
+        <details>
+          <summary>Extension: what was measured</summary>
+          <p>The sealed protocol asks whether the drop below Fig. 3 comes from the volume criterion itself or from the search stopping short. Two measurements answer it: the share of failures in which the returned factor has a larger log-volume than the truth, and a paired restart control on the same trials.</p>
+          <p id="d-primary" class="claim"></p>
+        </details>
+        <details>
+          <summary>Reproduction: what was replicated</summary>
+          <p>Replicated: the noiseless initialization test of Fig. 3, with one start per factor and success when every factor error is below the paper's threshold. Not replicated: the paper's own generator and code, which are not released.</p>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>Each factor column is found by a linear program over the data's nonnegative feasible set, one column at a time, as the paper describes. Success means all three factor errors are below the threshold after matching columns. The protocol, code and lockfile were sealed before the evaluation run, and the run was done once.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p id="d-limits" class="claim"></p>
+          <p>The result places this reimplementation's transition. It says nothing about where the authors' own code places it.</p>
+        </details>
+        <details>
+          <summary>Evidence: every claim on this page</summary>
+          <ul id="claim-list" class="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Y. Sun and K. Huang, "Volume-Regularized Nonnegative Tucker Decomposition with Identifiability Guarantees", IEEE ICASSP <span class="fig">2023</span>. <a href="https://doi.org/10.1109/ICASSP49357.2023.10096076">Published version (DOI)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11110042/">author manuscript on PubMed Central</a>. No text or figure of the paper is copied here.</li>
+            <li>Our code, data and this site: see the repository's LICENSE and THIRD_PARTY_NOTICES.md.</li>
+            <li>Design review checklist: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer hidden>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Volume-Regularized Nonnegative Tucker Decomposition with Identifiability Guarantees" (Sun and Huang); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/volume-ntd-recovery-check">Source and supplied research evidence</a></p></body>
+</html>

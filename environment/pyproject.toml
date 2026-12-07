@@ -1,0 +1,13 @@
+[project]
+name = "ntd-volume-repro"
+version = "0.1.0"
+description = "Reimplementation of the noiseless recovery test (Fig. 3) of Sun and Huang, ICASSP 2023"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "pytest==8.3.5",
+]
+
+[tool.uv]
+package = false

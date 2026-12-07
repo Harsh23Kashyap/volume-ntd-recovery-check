@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["ntd-volume-bench"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "pick density 0.85", "actions": [{"click": "[data-density='0.85']"}], "expect": [{"text": ["#sheet-title", "Density 0.85"]}, {"text": ["#sheet-verdict", "Not recovered"]}]},
+    {"name": "compare with 10 restarts", "actions": [{"select": ["#compare", "restarts"]}], "expect": [{"text": ["#sheet-compare", "10 restarts per factor"]}]},
+    {"name": "pick density 0.70 and a trial", "actions": [{"click": "[data-density='0.70']"}, {"select": ["#trial-select", "5"]}], "expect": [{"text": ["#sheet-title", "Density 0.70, trial 5"]}, {"text": ["#sheet-compare", "0.80 and 0.85 only"]}]},
+    {"name": "open evidence", "actions": [{"click": ".disclosures details:nth-of-type(6) summary"}], "expect": [{"visible": "#claim-list li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#reduced-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "[data-density='0.80']"}, {"select": ["#compare", "restarts"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

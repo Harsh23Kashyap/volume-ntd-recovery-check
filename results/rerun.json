@@ -1,0 +1,159 @@
+{
+ "label": "clean rerun",
+ "environment": "the locked environment/.venv (no new build): Python 3.12.13, numpy 2.2.6, scipy 1.15.3; bytecode writing off (True), PYTHONPYCACHEPREFIX pointed at a folder that does not exist so no __pycache__ file was read (prefix set True, folder created False)",
+ "commands": [
+  "cd toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=<package>/results/rerun/no-pycache-dir python3 -m prt heavy -- ../projects/volume-ntd-recovery-check/environment/.venv/bin/python -B ../projects/volume-ntd-recovery-check/scripts/receipt.py ../projects/volume-ntd-recovery-check/results/receipts/rerun-2.json.gz -- ../projects/volume-ntd-recovery-check/environment/.venv/bin/python -B ../projects/volume-ntd-recovery-check/scripts/rerun_clean.py run-2",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "rerun_directory": "results/rerun/run-2",
+ "rerun_environment_record": {
+  "python": "3.12.13",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "dont_write_bytecode": true,
+  "pycache_prefix_set": true,
+  "pycache_prefix_dir_exists_after_run": false,
+  "producer_loaded_from_source": true,
+  "seconds": 461.7,
+  "rows": 390
+ },
+ "inputs": {
+  "results/extension/run-1/trials.jsonl": "9596183c715ccba06f29b5e9f6f171ce41d82e57c3c6b15452c9de7677ace06e",
+  "results/extension/run-1/summary.json": "7ffe64266c5e7473e614333e88a19fc6ba2b1f62601e0de77785553ecd8f532e",
+  "results/rerun/run-2/trials.jsonl": "03ca21551dc771ae59f091ac1571c23648e82491f40c48b8c529c87c413acbc5",
+  "results/rerun/run-2/summary.json": "297e3973f2dfece63b814a746d6f635906dcec788abe596923aabe0210bcefcd"
+ },
+ "compared": [
+  "trial key set (pattern, density, restarts, trial)",
+  "success per trial",
+  "per-cell counts: trials, errors, success, success_max_abs, count_ok, failed, failed_with_larger_volume_than_truth",
+  "rel_fro of successful rerun trials (< 1e-5)",
+  "logdet_est and logdet_true per mode (within 1e-8)",
+  "runner summary.json counts"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "progress elapsed_s",
+  "runner summary seconds"
+ ],
+ "tolerances": {
+  "success": "exact",
+  "cell counts": "exact",
+  "rel_fro on successes": "< 1e-5",
+  "log-volume": 1e-08
+ },
+ "informational": {
+  "trials_compared": 390,
+  "success_flags_equal": 390,
+  "max_logvolume_abs_difference": 0.0,
+  "max_rel_fro_among_rerun_successes": 2.476904054670012e-11,
+  "max_rel_fro_abs_difference": 0.0,
+  "success_max_abs_equal": 390,
+  "count_ok_equal": 390,
+  "sweeps_equal": 390,
+  "true_zero_min_equal": 390,
+  "est_near_zero_min_equal": 390,
+  "warnings_equal": 390,
+  "byte_identical_without_seconds": true
+ },
+ "rerun_row_checks": [
+  {
+   "name": "rows_parse",
+   "ok": true,
+   "detail": "390 rows, 390 expected"
+  },
+  {
+   "name": "identity_fields",
+   "ok": true,
+   "detail": "390 of 390 rows have stream eval, I 100, K 10 and 3 modes"
+  },
+  {
+   "name": "unique_keys",
+   "ok": true,
+   "detail": "390 distinct (pattern, density, restarts, trial) of 390"
+  },
+  {
+   "name": "cohort_membership",
+   "ok": true,
+   "detail": "missing 0, outside the cohort 0; cohort is trials 0 to 38 in 10 cells"
+  },
+  {
+   "name": "split_eval_only",
+   "ok": true,
+   "detail": "streams ['eval']; dev and test streams must not appear"
+  },
+  {
+   "name": "row_order",
+   "ok": true,
+   "detail": "rows in the runner's write order (cells as in progress.jsonl, trials ascending)"
+  },
+  {
+   "name": "no_errors_or_warnings",
+   "ok": true,
+   "detail": "0 error rows, 0 rows with warnings"
+  },
+  {
+   "name": "success_flag_matches_rel_fro",
+   "ok": true,
+   "detail": "0 rows whose flag differs from every rel_fro < 1e-5"
+  },
+  {
+   "name": "max_abs_flag_matches",
+   "ok": true,
+   "detail": "success_max_abs equals every max_abs < 1e-5"
+  },
+  {
+   "name": "count_ok_matches",
+   "ok": true,
+   "detail": "count_ok equals at least 9 true zeros in every mode"
+  },
+  {
+   "name": "per_column_zero_count",
+   "ok": true,
+   "detail": "312 per_column rows have exactly round((1 - density) x 100) zeros in the sparsest column of each mode"
+  },
+  {
+   "name": "restart_pairs_same_instance",
+   "ok": true,
+   "detail": "0 restart rows whose paired single-start row has a different true factor"
+  },
+  {
+   "name": "vertex_property",
+   "ok": true,
+   "detail": "390 of 390 rows have at least 9 near-zero entries in every returned column"
+  }
+ ],
+ "rerun_primary_endpoint": {
+  "success": 1,
+  "out_of": 39,
+  "wilson95": [
+   0.0045,
+   0.1318
+  ],
+  "outcome": "supported"
+ },
+ "comparator_self_tests": [
+  {
+   "name": "sealed run against itself",
+   "expected_match": true,
+   "matched": true
+  },
+  {
+   "name": "one success flag flipped",
+   "expected_match": false,
+   "matched": false
+  },
+  {
+   "name": "log-volume shifted by 1e-7",
+   "expected_match": false,
+   "matched": false
+  },
+  {
+   "name": "one trial missing",
+   "expected_match": false,
+   "matched": false
+  }
+ ],
+ "matched": true,
+ "differences": []
+}

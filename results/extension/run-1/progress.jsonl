@@ -1,0 +1,10 @@
+{"cell": ["per_column", 0.7, 1], "done": 39, "elapsed_s": 7.2}
+{"cell": ["per_column", 0.75, 1], "done": 39, "elapsed_s": 14.5}
+{"cell": ["per_column", 0.8, 1], "done": 39, "elapsed_s": 22.3}
+{"cell": ["per_column", 0.85, 1], "done": 39, "elapsed_s": 31.3}
+{"cell": ["per_column", 0.9, 1], "done": 39, "elapsed_s": 41.6}
+{"cell": ["per_column", 0.95, 1], "done": 39, "elapsed_s": 52.7}
+{"cell": ["per_column", 0.8, 10], "done": 39, "elapsed_s": 127.2}
+{"cell": ["per_column", 0.85, 10], "done": 39, "elapsed_s": 218.2}
+{"cell": ["bernoulli", 0.7, 1], "done": 39, "elapsed_s": 224.8}
+{"cell": ["bernoulli", 0.8, 1], "done": 39, "elapsed_s": 232.3}

@@ -1,0 +1,544 @@
+{
+ "validator": "validate/validate_extension.py",
+ "independence": "standard library only; reads raw outputs and PROTOCOL.md; imports nothing from src/ or scripts/",
+ "inputs": {
+  "results/extension/run-1/trials.jsonl": "9596183c715ccba06f29b5e9f6f171ce41d82e57c3c6b15452c9de7677ace06e",
+  "results/extension/run-1/progress.jsonl": "aed5508f8a583587968024b1d3a63a9019b70561a6aed825cf4dc57b8cc1f9b5",
+  "results/extension/run-1/summary.json": "7ffe64266c5e7473e614333e88a19fc6ba2b1f62601e0de77785553ecd8f532e",
+  "results/extension-analysis-run-1.json": "059af5fed87a7c17922feed1d7a2d42e63273a6cc39b8d074a3c4bce1e5bc9fc",
+  "results/extension-run.json": "90411ce90bb9671e2b6b6936605e84fa5ce07bd7d6d8541adf884a9a28e579ed",
+  "results/extension-run.runner.json": "0931fbdefd6f1fca0219fe5e332db293ef562d5de0d4a0f5d884722a70f34e12",
+  "results/freeze.json": "f81f405f809f52f3456b5e744325206b6ac75a73ccd32fc669bd4c6cd9768b90",
+  "PROTOCOL.md": "66c421efcc7f0b70697d57d82aa6e3c4e924392c80289da4e14b3d88807a0d08",
+  "results/receipts/extension-run-1.json.gz": "c54cda3f5ef15d88ff86d70572529b634b5c420899cfe4676221c3d59348a4cd"
+ },
+ "definitions": {
+  "success": "every mode's rel_fro < 1e-5",
+  "success_max_abs": "every mode's max_abs < 1e-5",
+  "count_rule": "true_zero_min >= 9 in every mode",
+  "certificate": "logdet_est > logdet_true + 1e-9 in at least one mode",
+  "vertex_property": "est_near_zero_min >= 9 in every mode",
+  "wilson": "95%, z = 1.959964",
+  "bernoulli_bound": "P(Binomial(100, 1 - density) >= 9) ** 30"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal_hashes",
+   "ok": true,
+   "detail": "7 of 7 sealed files match results/freeze.json"
+  },
+  {
+   "name": "analysis_input_hashes",
+   "ok": true,
+   "detail": "trials.jsonl and summary.json against the hashes the analysis recorded"
+  },
+  {
+   "name": "runner_record_hash",
+   "ok": true,
+   "detail": "results/extension-run.runner.json against the hash in results/extension-run.json"
+  },
+  {
+   "name": "receipt",
+   "ok": true,
+   "detail": "returncode 0, timed_out False, 233.412 s"
+  },
+  {
+   "name": "rows_parse",
+   "ok": true,
+   "detail": "390 rows, 390 expected"
+  },
+  {
+   "name": "identity_fields",
+   "ok": true,
+   "detail": "390 of 390 rows have stream eval, I 100, K 10 and 3 modes"
+  },
+  {
+   "name": "unique_keys",
+   "ok": true,
+   "detail": "390 distinct (pattern, density, restarts, trial) of 390"
+  },
+  {
+   "name": "cohort_membership",
+   "ok": true,
+   "detail": "missing 0, outside the cohort 0; cohort is trials 0 to 38 in 10 cells"
+  },
+  {
+   "name": "split_eval_only",
+   "ok": true,
+   "detail": "streams ['eval']; dev and test streams must not appear"
+  },
+  {
+   "name": "row_order",
+   "ok": true,
+   "detail": "rows in the runner's write order (cells as in progress.jsonl, trials ascending)"
+  },
+  {
+   "name": "no_errors_or_warnings",
+   "ok": true,
+   "detail": "0 error rows, 0 rows with warnings"
+  },
+  {
+   "name": "success_flag_matches_rel_fro",
+   "ok": true,
+   "detail": "0 rows whose flag differs from every rel_fro < 1e-5"
+  },
+  {
+   "name": "max_abs_flag_matches",
+   "ok": true,
+   "detail": "success_max_abs equals every max_abs < 1e-5"
+  },
+  {
+   "name": "count_ok_matches",
+   "ok": true,
+   "detail": "count_ok equals at least 9 true zeros in every mode"
+  },
+  {
+   "name": "per_column_zero_count",
+   "ok": true,
+   "detail": "312 per_column rows have exactly round((1 - density) x 100) zeros in the sparsest column of each mode"
+  },
+  {
+   "name": "restart_pairs_same_instance",
+   "ok": true,
+   "detail": "0 restart rows whose paired single-start row has a different true factor"
+  },
+  {
+   "name": "summary_counts",
+   "ok": true,
+   "detail": "70 counts recomputed; mismatches: []"
+  },
+  {
+   "name": "analysis_values",
+   "ok": true,
+   "detail": "recomputed estimates against results/extension-analysis-run-1.json; mismatches: []"
+  },
+  {
+   "name": "primary_endpoint",
+   "ok": true,
+   "detail": "1 of 39 at per_column 0.80, 1 start; Wilson [0.0045, 0.1318]"
+  },
+  {
+   "name": "vertex_property",
+   "ok": true,
+   "detail": "390 of 390 rows have at least 9 near-zero entries in every returned column"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap trials 0 and 1 of the primary cell",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "row_order"
+   ]
+  },
+  {
+   "name": "reorder: swap the first and last rows of the file",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "row_order"
+   ]
+  },
+  {
+   "name": "score change: successful primary trial rel_fro raised to 2e-5, flag kept",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "success_flag_matches_rel_fro",
+    "summary_counts",
+    "analysis_values",
+    "primary_endpoint"
+   ]
+  },
+  {
+   "name": "score change: failed primary trial log-volume set below the truth",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "summary_counts",
+    "analysis_values"
+   ]
+  },
+  {
+   "name": "membership change: drop one primary-cell row",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "rows_parse",
+    "cohort_membership",
+    "row_order",
+    "restart_pairs_same_instance",
+    "summary_counts",
+    "analysis_values",
+    "primary_endpoint"
+   ]
+  },
+  {
+   "name": "membership change: duplicate one primary-cell row",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "rows_parse",
+    "unique_keys",
+    "row_order",
+    "summary_counts",
+    "analysis_values",
+    "primary_endpoint"
+   ]
+  },
+  {
+   "name": "membership change: trial index 39, outside the cohort",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "cohort_membership",
+    "split_eval_only",
+    "row_order",
+    "restart_pairs_same_instance",
+    "analysis_values"
+   ]
+  },
+  {
+   "name": "membership change: primary row moved to density 0.85",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "unique_keys",
+    "cohort_membership",
+    "row_order",
+    "per_column_zero_count",
+    "restart_pairs_same_instance",
+    "summary_counts",
+    "analysis_values",
+    "primary_endpoint"
+   ]
+  },
+  {
+   "name": "membership change: one row relabelled to the dev stream",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "identity_fields",
+    "split_eval_only"
+   ]
+  },
+  {
+   "name": "label flip: failed primary trial marked success",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "success_flag_matches_rel_fro"
+   ]
+  },
+  {
+   "name": "label flip with forged errors: failed primary trial made to look successful",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "failed_checks": [
+    "analysis_input_hashes",
+    "summary_counts",
+    "analysis_values",
+    "primary_endpoint"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1,
+  "primary_out_of": 39,
+  "primary_wilson95": [
+   0.0045,
+   0.1318
+  ],
+  "primary_target_at_most_4_met": true,
+  "companion_0.70_at_least_35_met": true,
+  "hypothesis_parts": [
+   true,
+   true,
+   true
+  ],
+  "outcome": "supported",
+  "inconclusive_rule": false,
+  "certificate": {
+   "failed_trials": 155,
+   "with_larger_volume_than_truth": 155,
+   "share": 1.0
+  },
+  "restart_control": [
+   {
+    "density": 0.8,
+    "pairs": 39,
+    "single_start_success": 1,
+    "restart_success": 1,
+    "discordant_restart_only": 0,
+    "discordant_single_only": 0,
+    "paired_difference": 0.0,
+    "mcnemar_exact_two_sided_p": 1.0,
+    "within_equivalence_margin_0.10": true
+   },
+   {
+    "density": 0.85,
+    "pairs": 39,
+    "single_start_success": 0,
+    "restart_success": 0,
+    "discordant_restart_only": 0,
+    "discordant_single_only": 0,
+    "paired_difference": 0.0,
+    "mcnemar_exact_two_sided_p": 1.0,
+    "within_equivalence_margin_0.10": true
+   }
+  ],
+  "bernoulli_check": [
+   {
+    "density": 0.7,
+    "proportion": 0.6667,
+    "wilson95_half_width": 0.1419,
+    "count_rule_bound": 0.99999745,
+    "above_bound_by_more_than_half_width": false
+   },
+   {
+    "density": 0.8,
+    "proportion": 0.0,
+    "wilson95_half_width": 0.0448,
+    "count_rule_bound": 0.97465381,
+    "above_bound_by_more_than_half_width": false
+   }
+  ],
+  "cells": [
+   {
+    "pattern": "per_column",
+    "density": 0.7,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 37,
+    "success_max_abs": 37,
+    "count_ok": 39,
+    "failed": 2,
+    "failed_with_larger_volume_than_truth": 2,
+    "zero_count_bound_bernoulli": 0.999997448779367,
+    "seconds": 7.229,
+    "proportion": 0.9487,
+    "wilson95": [
+     0.8311,
+     0.9858
+    ],
+    "wilson95_half_width": 0.0773,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.75,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 21,
+    "success_max_abs": 21,
+    "count_ok": 39,
+    "failed": 18,
+    "failed_with_larger_volume_than_truth": 18,
+    "zero_count_bound_bernoulli": 0.9996375007484167,
+    "seconds": 7.303,
+    "proportion": 0.5385,
+    "wilson95": [
+     0.3857,
+     0.6843
+    ],
+    "wilson95_half_width": 0.1493,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.8,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 1,
+    "success_max_abs": 1,
+    "count_ok": 39,
+    "failed": 38,
+    "failed_with_larger_volume_than_truth": 38,
+    "zero_count_bound_bernoulli": 0.9746538148509519,
+    "seconds": 7.756,
+    "proportion": 0.0256,
+    "wilson95": [
+     0.0045,
+     0.1318
+    ],
+    "wilson95_half_width": 0.0636,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.85,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 0,
+    "success_max_abs": 0,
+    "count_ok": 39,
+    "failed": 39,
+    "failed_with_larger_volume_than_truth": 39,
+    "zero_count_bound_bernoulli": 0.4335248177518006,
+    "seconds": 9.031,
+    "proportion": 0.0,
+    "wilson95": [
+     0.0,
+     0.0897
+    ],
+    "wilson95_half_width": 0.0448,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.9,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 0,
+    "success_max_abs": 0,
+    "count_ok": 39,
+    "failed": 39,
+    "failed_with_larger_volume_than_truth": 39,
+    "zero_count_bound_bernoulli": 9.088932282455279e-06,
+    "seconds": 10.269,
+    "proportion": 0.0,
+    "wilson95": [
+     0.0,
+     0.0897
+    ],
+    "wilson95_half_width": 0.0448,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.95,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 0,
+    "success_max_abs": 0,
+    "count_ok": 0,
+    "failed": 39,
+    "failed_with_larger_volume_than_truth": 39,
+    "zero_count_bound_bernoulli": 9.970829308873023e-37,
+    "seconds": 11.114,
+    "proportion": 0.0,
+    "wilson95": [
+     0.0,
+     0.0897
+    ],
+    "wilson95_half_width": 0.0448,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.8,
+    "restarts": 10,
+    "trials": 39,
+    "errors": 0,
+    "success": 1,
+    "success_max_abs": 1,
+    "count_ok": 39,
+    "failed": 38,
+    "failed_with_larger_volume_than_truth": 38,
+    "zero_count_bound_bernoulli": 0.9746538148509519,
+    "seconds": 74.516,
+    "proportion": 0.0256,
+    "wilson95": [
+     0.0045,
+     0.1318
+    ],
+    "wilson95_half_width": 0.0636,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "per_column",
+    "density": 0.85,
+    "restarts": 10,
+    "trials": 39,
+    "errors": 0,
+    "success": 0,
+    "success_max_abs": 0,
+    "count_ok": 39,
+    "failed": 39,
+    "failed_with_larger_volume_than_truth": 39,
+    "zero_count_bound_bernoulli": 0.4335248177518006,
+    "seconds": 90.924,
+    "proportion": 0.0,
+    "wilson95": [
+     0.0,
+     0.0897
+    ],
+    "wilson95_half_width": 0.0448,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "bernoulli",
+    "density": 0.7,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 26,
+    "success_max_abs": 27,
+    "count_ok": 39,
+    "failed": 13,
+    "failed_with_larger_volume_than_truth": 13,
+    "zero_count_bound_bernoulli": 0.999997448779367,
+    "seconds": 6.623,
+    "proportion": 0.6667,
+    "wilson95": [
+     0.5098,
+     0.7937
+    ],
+    "wilson95_half_width": 0.1419,
+    "rules_disagree": 1,
+    "vertex_property_holds": 39
+   },
+   {
+    "pattern": "bernoulli",
+    "density": 0.8,
+    "restarts": 1,
+    "trials": 39,
+    "errors": 0,
+    "success": 0,
+    "success_max_abs": 0,
+    "count_ok": 37,
+    "failed": 39,
+    "failed_with_larger_volume_than_truth": 39,
+    "zero_count_bound_bernoulli": 0.9746538148509519,
+    "seconds": 7.488,
+    "proportion": 0.0,
+    "wilson95": [
+     0.0,
+     0.0897
+    ],
+    "wilson95_half_width": 0.0448,
+    "rules_disagree": 0,
+    "vertex_property_holds": 39
+   }
+  ],
+  "rows": 390,
+  "error_rows": 0,
+  "rows_with_warnings": 0
+ }
+}

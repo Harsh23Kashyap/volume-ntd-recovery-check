@@ -1,0 +1,33 @@
+{
+ "ran": true,
+ "command": "cd toolkit && python3 -m prt heavy -- ../projects/volume-ntd-recovery-check/environment/.venv/bin/python ../projects/volume-ntd-recovery-check/scripts/receipt.py ../projects/volume-ntd-recovery-check/results/receipts/extension-run-1.json.gz -- ../projects/volume-ntd-recovery-check/environment/.venv/bin/python ../projects/volume-ntd-recovery-check/scripts/run_extension.py",
+ "started": "2026-12-02T09:35:39+0530",
+ "run_started": "2026-12-02T09:40:15+0530",
+ "finished": "2026-12-02T09:44:08+0530",
+ "lock_wait_note": "queued about 4.6 minutes behind 4 heavy jobs of other packages; the runner began when the run directory was created",
+ "exit_code": 0,
+ "run": "results/extension/run-1",
+ "runner_seconds": 232.3,
+ "receipt_seconds": 233.412,
+ "outputs": [
+  "results/extension/run-1/trials.jsonl",
+  "results/extension/run-1/progress.jsonl",
+  "results/extension/run-1/summary.json",
+  "results/extension-analysis-run-1.json"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/extension-run-1.json.gz"
+ ],
+ "runner_record": {
+  "path": "results/extension-run.runner.json",
+  "sha256": "0931fbdefd6f1fca0219fe5e332db293ef562d5de0d4a0f5d884722a70f34e12",
+  "note": "written by scripts/run_extension.py at the end of the run; kept verbatim, this file adds the fields the stage asks for"
+ },
+ "seal_checked": "results/freeze.json intact before the run (prt gate freeze PASS) and checked again by the runner",
+ "trials": 390,
+ "error_rows": 0,
+ "analysis": "scripts/analyze_extension.py run-1",
+ "primary": "per_column, density 0.80, 1 start: 1 of 39 succeeded (95% Wilson 0.0045 to 0.1318); target at most 4 of 39 met; companion 37 of 39 at 0.70 meets at least 35 of 39",
+ "outcome": "supported"
+}
