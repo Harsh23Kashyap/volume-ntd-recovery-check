@@ -13,7 +13,7 @@
   <header class="masthead">
     <p class="kicker">Independent study of Sun and Huang, ICASSP <span class="fig">2023</span></p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
       <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
@@ -131,7 +131,7 @@
           <div id="sheet-compare"></div>
         </div>
         <p class="action"><button id="export" type="button" class="primary">Export this trial record</button></p>
-        <p class="note">The export is a JSON file with the package version, the data file's sha256 and the claim ids it rests on. <code>website/tools/check_export.py</code> in the repository checks it against the data file.</p>
+        <p class="note">The download includes the package version, data hash and claim IDs. Check it against the saved trial with the repository’s export checker.</p>
       </section>
 
       <section class="disclosures" aria-labelledby="more-h">
