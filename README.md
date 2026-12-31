@@ -1,5 +1,7 @@
 # Volume-regularized nonnegative Tucker decomposition: where single-start recovery stops
 
+[Study website](https://harsh23kashyap.github.io/volume-ntd-recovery-check/)
+
 This repository reimplements the noiseless recovery test (Fig. 3) of Y. Sun and K. Huang, "Volume-Regularized Nonnegative Tucker Decomposition with Identifiability Guarantees", IEEE ICASSP 2023 (author manuscript PMC11110042), and measures where the per-factor max-volume initialization stops recovering the true factors. No code or outputs are released with the paper, so every number here comes from our own numpy and scipy implementation in `src/ntd_volume.py`.
 
 ## The question
